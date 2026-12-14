@@ -154,3 +154,60 @@ df.select("emp_name","department","salary","next_salary").display()
 
 # COMMAND ----------
 
+#Cummulative salary (SUM)
+window_spec = Window.partitionBy('department').orderBy("joining_date")
+df_sum = employees_df.withColumn('running_salary', F.sum('salary').over(window_spec))
+df_sum.display()
+
+#AVerage
+indow_spec = Window.partitionBy('department')
+df_avg = employees_df.withColumn('dept_salary', F.avg('salary').over(window_spec))
+df_avg.display()
+
+
+
+
+
+Q1. Find the highest-paid employee in each department.
+
+Concept: ROW_NUMBER / RANK
+
+
+Q2. Find the second-highest salary in each department.
+
+Concept: DENSE_RANK
+
+
+Q3. Find the top 3 highest-paid employees in each department.
+
+Concept: DENSE_RANK
+
+
+Q4. Calculate the average salary of each department without using GROUP BY.
+
+Concept: AVG 
+
+
+Q5. Calculate cumulative salary department-wise based on joining date.
+
+Concept: SUM 
+
+
+Q6. Compare an employee's salary with the previous employee.
+
+Concept: LAG
+
+
+Q7. Display the next employee's joining date.
+
+Concept: LEAD
+
+
+Q8. Find employees earning more than their department's average salary.
+
+Concept: AVG OVER + FILTER
+
+
+Q10. Find the difference between an employee's salary and the previous employee's salary.
+
+Concept: LAG + subtractio
