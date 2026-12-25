@@ -37,7 +37,37 @@ data = [
     ("E027", "Ritu", "29", "Female", "IT", "63000", "2025-01-15", "ritu@gmail.com", "9876543236", "Mumbai"),
     ("E028", "Ajay", "34", "Male", "Finance", "78000", "2025-02-20", "ajay@gmail.com", "9876543237", "Pune"),
     ("E029", "Sonia", "27", "Female", "HR", "57000", "2025-03-10", "sonia@gmail.com", "9876543238", "Delhee"),
-    ("E030", "Vamsi", "26", "Male", "IT", "56000", "2025-04-15", "vamsi@gmail.com", "9876543239", "Hyderabad")
+    ("E030", "Vamsi", "26", "Male", "IT", "56000", "2025-04-15", "vamsi@gmail.com", "9876543239", "Hyderabad"),
+    ("E031", "Srinivas", "29", "Male", "IT", "65000", "2025-05-10", "srinivas@gmail.com", "9876543240", "Hyderabad"),
+    ("E032", "Kavya", "26", "Female", "HR", "58000", "10/06/2025", "kavya@gmail.com", "9876543241", "Bangalore"),
+    ("E033", "  Pradeep  ", "35", "MALE", " Finance ", "85000", "2025/07/15", "pradeep@gmail.com", "98765-43242", " Hyderabad "),
+    ("E034", "Harika", "24", "female", "IT", "52000", "08-20-2025", "harika@gmail.com", "(987) 654-3243", "Chennai"),
+    ("E035", None, "30", "Female", "Sales", "62000", "2025-09-10", "unknown", "9876543244", "Mumbye"),
+    ("E036", "Chaitanya", None, "Male", "IT", "72000", "2025-10-15", "chaitanya@gmail.com", "91 9876543245", "Hyderabad"),
+    ("E037", "Pallavi", "28", None, "HR", "59000", "2025-11-20", "pallavi@gmail.com", "98765abc46", "Pune"),
+    ("E038", "Aditya", "27", "Male", None, "64000", "2025-12-10", "aditya@gmail.com", "98@76543247", "Delhi"),
+    ("E039", "Shalini", "32", "Female", "Finance", None, "2026-01-05", "shalini@gmail.com", "9876#543248", "Chennai"),
+    ("E040", "Kiran", "150", "Male", "IT", "55000", "2026-02-15", "kiran@gmail.com", "9876543249", "Mumbai"),
+    ("E041", "Rohit", "-10", "Male", "Sales", "45000", "2026-03-10", "rohit@gmail.com", "9876543250", "Bangalore"),
+    ("E042", "Anusha", "25", "FEMALE", "hr", "60000", "15/04/2026", "anusha@gmail.com", "+91-9876543251", "Pune"),
+    ("E043", "  Sandeep  ", "33", "male", " it ", "70000", "2026/05/20", "sandeep@gmail.com", "9876543252", " hyderabad "),
+    ("E044", "Divya Sri", "abc", "Female", "Finance", "75000", "2026-06-15", "divyasri@gmail.com", "9876543253", "Chennai"),
+    ("E045", "Naveen Kumar", "29", "Male", "IT", "-5000", "2026-07-10", "naveenkumar@gmail.com", "9876543254", "Delhee"),
+    ("E046", "Tejaswini", "27", "Female", "HR", "62000", "2026-13-15", "tejaswini@gmail.com", "9876543255", "Mumbai"),
+    ("E047", "Abhishek", "31", "Male", "Sales", "68000", "31-12-2026", "abhishek@gmail.com", None, "Puna"),
+    ("E048", "Madhavi", "28", "Female", "Finance", "71000", "2026-08-20", None, " ", "Bangalore"),
+    ("E049", "Rakesh", "36", "Male", "IT", "not_available", "2026-09-10", "rakesh@gmail.com", "9876543258", "Hyderabad"),
+    ("E050", "   ", "25", "Male", "IT", "50000", "2026-10-15", " ", "98765abc259", "Chennai"),
+    ("E051", "Vijay", "30", "Other", "HR", "65000", "2026-11-10", "vijay@gmail.com", "12345", "Mumbai"),
+    ("E052", "Keerthi", "26", "Female", "Marketing", "59000", "2026-12-01", "keerthi@gmail.com", "9876543261", "Puna"),
+    ("E053", "Manasa", "27", "Female", "IT", "57000", "2026-12-15", "manasa@gmail.com", "9876543262", "Delhi"),
+    ("E054", "Aravind", "34", "Male", "Finance", "80000", "2026-11-25", "aravind@gmail.com", "9876543263", "Hyderabad"),
+    ("E055", "Priya Sharma", "28", "Female", "HR", "60000", "2023-02-15", "priya@gmail.com", "+91-9876543211", "Bangalore"),
+    ("E056", "Rahul", "24", "Male", "IT", "48000", None, "rahul@gmail.com", "12345", "Mumbai"),
+    ("E057", "  Nandini  ", "29", "female", " sales ", "63000", "2026-10-20", "nandini@gmail.com", "9876543266", " Chennai "),
+    ("E058", "Sai Teja", "45", "Male", "IT", "95000", "2026-09-15", "saiteja@gmail.com", "9876543267", "Bangalore"),
+    ("E059", "Bhavana", "22", "Female", "HR", "42000", "2026-08-10", "bhavana@gmail.com", "9876543268", "Puna"),
+    ("E060", "Vamsi", "26", "Male", "IT", "56000", "2025-04-15", "vamsi@gmail.com", "9876543239", "Hyderabad")
 ]
 
 columns = ["EmployeeID", "EmployeeName", "Age", "Gender", "Department", "Salary", "JoiningDate", "Email", "Phone", "city"]
@@ -209,8 +239,120 @@ df.display()
 
 invalid_df = df.filter(F.col("Age").isNull() | (F.col("Age") < 18) | (F.col("Age") > 60))
 valid_df = df.filter((F.col("Age") >= 18) & (F.col("Age") <= 60))
-display(valid_df)
-display(invalid_df)
+
+
+# COMMAND ----------
+
+df.filter(F.col("Gender").isin("Male","Female","Other")).display()
+
+# COMMAND ----------
+
+df.filter(~F.col("Gender").isin("Male", "Female", "Other")).display()
+
+# COMMAND ----------
+
+df.filter(F.col("Department").isin("IT")).display()
+
+# COMMAND ----------
+
+df.filter(F.col("Age").isNull()).count()
+
+# COMMAND ----------
+
+df.filter(F.col("Age").isNull() | F.col("Salary").isNull()).display()
+
+# COMMAND ----------
+
+df.filter(F.col("Age").isNull() & F.col("Salary").isNull()).display()
+
+# COMMAND ----------
+
+df = df.withColumn("Country", F.lit('India'))
+df.display()
+
+# COMMAND ----------
+
+df = df.withColumn("Age_status",F.when((F.col("Age") >= 18) & (F.col("Age") <= 60), F.lit("Valid"))
+                                 .otherwise(F.lit("Invalid")))
+df.display()
+
+# COMMAND ----------
+
+#ORDERBY / SORT
+#ASC, #DESC
+df.orderBy(F.col("Age").asc()).display()
+
+# COMMAND ----------
+
+df.orderBy(F.col("Age").asc(), F.col("Salary").desc()).display()
+
+# COMMAND ----------
+
+df.sort([F.col("Age"), F.col("Salary")], ascending = [True,False]).show()
+
+# COMMAND ----------
+
+df.limit(10).show()
+
+# COMMAND ----------
+
+df.orderBy(F.col("Salary").desc()).limit(5).show()
+
+# COMMAND ----------
+
+#DROP
+df_dropmail = df.drop("Email")
+df_dropmail.show(20)
+
+# COMMAND ----------
+
+df_inva = df.drop("Email", "Phone", "city")
+df_inva.show(20)
+
+# COMMAND ----------
+
+#DROP DUPLICATES
+
+df.count()
+
+# COMMAND ----------
+
+df_inm = df.dropDuplicates()
+df_inm.count()
+
+# COMMAND ----------
+
+df.groupBy(*df.columns)\
+    .count()\
+        .filter(F.col("count") > 1).show()
+
+# COMMAND ----------
+
+df.groupBy("EmployeeID")\
+    .count()\
+        .filter(F.col("count") > 1).select("EmployeeID").show()
+
+# COMMAND ----------
+
+df.count()
+
+# COMMAND ----------
+
+df_pv = df.dropDuplicates(["EmployeeID"])
+df_pv.count()
+
+# COMMAND ----------
+
+df_rv = df.dropDuplicates(["EmployeeID","EmployeeName"])
+df_rv = df.exceptAll(df_rv)
+df_rv.display()
+
+# COMMAND ----------
+
+#****
+# 
+result = df.join(df_pv, on = df.columns, how = 'left_anti')
+result.display()
 
 # COMMAND ----------
 
